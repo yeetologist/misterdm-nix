@@ -1,6 +1,13 @@
 {
   description = "Nix flake for Mister Download Manager";
 
+  nixConfig = {
+    extra-substituters = [ "https://misterdm-nix.cachix.org" ];
+    extra-trusted-public-keys = [
+      "misterdm-nix.cachix.org-1:Zo3/6B+Q7El7I98iLMFC0g9iuEranzR9OznuH/9RwB4="
+    ];
+  };
+
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs =

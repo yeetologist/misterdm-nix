@@ -4,10 +4,25 @@ Nix flake for [Mister Download Manager](https://misterdownloadmanager.com) (`v0.
 
 Upstream nixpkgs PR: https://github.com/NixOS/nixpkgs/pull/607250
 
+## Binary cache (Cachix)
+
+Prebuilt binaries for `x86_64-linux` and `aarch64-linux` are built on GitHub Actions and cached at `https://misterdm-nix.cachix.org`.
+
+To use the cache on NixOS (or pass `--accept-flake-config` to `nix run`):
+
+```nix
+nix.settings = {
+  extra-substituters = [ "https://misterdm-nix.cachix.org" ];
+  extra-trusted-public-keys = [
+    "misterdm-nix.cachix.org-1:Zo3/6B+Q7El7I98iLMFC0g9iuEranzR9OznuH/9RwB4="
+  ];
+};
+```
+
 ## Run directly
 
 ```sh
-nix run github:yeetologist/misterdm-nix
+nix run --accept-flake-config github:yeetologist/misterdm-nix
 ```
 
 ## NixOS flake input

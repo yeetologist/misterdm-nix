@@ -66,6 +66,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "misterdownloadmanager";
   version = "0.6.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "anefzaoui";
     repo = "misterdownloadmanager";
